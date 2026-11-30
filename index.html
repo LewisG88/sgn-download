@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download The Social Gaming Network for iPhone and Android. Find gamers, make friends and build your squad.">
+    <meta name="theme-color" content="#080510">
+    <title>Download SGN | The Social Gaming Network</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #080510, #190d30, #00252e);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .container {
+            padding: 30px;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        h1 {
+            font-size: 80px;
+            margin: 0;
+            background: linear-gradient(90deg, #ed00ff, #00eaff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+
+        p {
+            color: #ccccdd;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: block;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            background: #181818;
+        }
+
+        .apple {
+            border: 2px solid #d600ff;
+        }
+
+        .android {
+            border: 2px solid #00eaff;
+        }
+
+        .button:hover {
+            background: #302044;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #aaaabb;
+            line-height: 1.6;
+        }
+
+        .domain {
+            color: #00eaff;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>SGN</h1>
+        <h2>THE SOCIAL GAMING NETWORK</h2>
+
+        <p>Find your people. Game together.</p>
+
+        <h3>FREE TO DOWNLOAD</h3>
+
+        <p id="status">Choose your app store below.</p>
+
+        <a class="button apple"
+           href="https://apps.apple.com/app/id6839512468">
+            Download on the App Store
+        </a>
+
+        <a class="button android"
+           href="https://play.google.com/store/apps/details?id=com.sgn.socialgamingnetwork">
+            Get it on Google Play
+        </a>
+
+        <div class="footer">
+            For gamers aged 18+<br><br>
+            Built by a gamer, for gamers.<br>
+            © 2026 The Social Gaming Network
+        </div>
+
+        <p class="domain">thesocialgamingnetwork.com</p>
+    </main>
+
+    <script>
+        const appleURL =
+            "https://apps.apple.com/app/id6839512468";
+
+        const androidURL =
+            "https://play.google.com/store/apps/details?id=com.sgn.socialgamingnetwork";
+
+        const ua = navigator.userAgent || "";
+
+        const isAndroid = /Android/i.test(ua);
+
+        const isApple =
+            /iPhone|iPad|iPod/i.test(ua) ||
+            (navigator.platform === "MacIntel" &&
+             navigator.maxTouchPoints > 1);
+
+        if (isAndroid) {
+            document.getElementById("status").textContent =
+                "Redirecting you to Google Play...";
+            window.location.replace(androidURL);
+        } else if (isApple) {
+            document.getElementById("status").textContent =
+                "Redirecting you to the App Store...";
+            window.location.replace(appleURL);
+        }
+    </script>
+</body>
+</html>
